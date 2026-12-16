@@ -1,38 +1,39 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Roboto, Space_Grotesk } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const roboto = Roboto({
   subsets: ["latin"],
+  weight: ["400", "500", "700"], // Roboto is not a variable font, so weights are required
+  variable: "--font-roboto",
+ 
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
+  variable: "--font-space-grotesk",
 });
 
 export const metadata: Metadata = {
-  title: "Brian Timba - Portfolio",
-  description: "Welcome to my portfolio!",
-  metadataBase: new URL("https://btimba.github.io/"),
+  title: "Brian Timba | Software Developer",
+  description:
+  "Portfolio of Brian Timba, showcasing software development projects, technical skills, and experience.",
 };
 
 export default function RootLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode;
-}) {
-  return(
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="flex min-h-screen flex-col bg-white text-zinc-950 dark:bg-black dark:text-zinc-50">
+}>) {
+  return (
+    <html lang="en" className={`${roboto.variable} ${spaceGrotesk.variable}`}>
+      <body className="flex min-h-screen flex-col font-sans antialiased">
         <Header />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>
